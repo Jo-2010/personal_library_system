@@ -1,16 +1,13 @@
-/*Standard setup for all HTML elements to define how their heights and widths are calculated, including borders and padding in the total.*/
-* {
+﻿* {
     box-sizing: border-box;
 }
 
-/*Standard setup for the "html" tag, defining how it should behave on my site's screen.*/
 html {
     height: 100%;
     width: 100%;
     scroll-behavior: smooth;
 }
 
-/*Standard setup for the "body" tag, defining how it behaves on the site—both as an element itself and in relation to the elements within it—and setting the site's background image.*/
 body {
     height: 100%;
     width: 100%;
@@ -27,7 +24,6 @@ body {
     background-attachment: fixed;
 }
 
-/*Styling class for the site's main title, which is "Personal library".*/
 .mainTitleLibrary {
     margin: 1.25rem;
     font-family: "Calligraffitti", cursive;
@@ -36,7 +32,6 @@ body {
     color: #FFFFFF;
 }
 
-/*Styling class for the links(tag "a") which helps in navigation of the system.*/
 .redirectLink {
     margin-bottom: 0.83rem;
     text-decoration: none;
@@ -45,13 +40,11 @@ body {
     color: #FFFFFF;
 }
 
-/*Hover animation(mouse over the element) in the links(tag "a") which helps in navigation of the system.*/
 .redirectLink:hover, .redirectLink:focus {
     text-decoration: underline;
     outline: none;
 }
 
-/*Styling class for warning, error, and "no books" messages when the book table cannot be displayed.*/
 .messageWarningErrorNoBooks {
     font-family: "EB Garamond", serif;
     font-size: 2rem;
@@ -59,7 +52,6 @@ body {
     text-align: center;
 }
 
-/*Standard setup for the main HTML table tags.*/
 table, th, tr, td {
     font-family: "EB Garamond", serif;
     font-size: 1.25rem;
@@ -67,12 +59,10 @@ table, th, tr, td {
     color: #FFFFFF;
 }
 
-/*Setting the background color for data cells embedded within table rows.*/
 tr td {
     background-color: #C69C6D;
 }
 
-/*Styling some elements of the HTML table's external structure.*/
 table {
     width: 75%;
     border: none;
@@ -82,7 +72,6 @@ table {
     box-shadow: 5px 5px 10px #000000;
 }
 
-/*Styling HTML table headers—how they will be displayed and structured on the site.*/
 th {
     background-color: #4A2E1B;
     color: #FFFFFF;
@@ -92,20 +81,17 @@ th {
     letter-spacing: 0.05em;
 }
 
-/*Defining the styling and content requirements for data cells in an HTML table.*/
 td {
     padding: 10px;
     border-bottom: 1px solid #E9ECEF;
     transition: all 0.3s ease-in-out;
 }
 
-/*Animation/styling for HTML table rows containing data when the mouse pointer hovers over them.*/
 table tbody tr:hover td {
     background-color: #E8EDF5;
     color: #7F5E46;
 }
 
-/*Styling class for the title of the "Save a book" form.*/
 .saveBookTitle {
     margin-bottom: 0;
     font-family: "Calligraffitti", cursive;
@@ -114,29 +100,24 @@ table tbody tr:hover td {
     color: #FFFFFF;
 }
 
-/*Standard styling class for error, warning, or success messages.*/
 .messageSuccessWarningError {
     font-family: "EB Garamond", serif;
     font-size: 1.2rem;
     text-align: center;
 }
 
-/*Class to apply the success message color.*/
 .success {
     color: #43CA00;
 }
 
-/*Class to apply the warning message color.*/
 .warning {
     color: #C59B00;
 }
 
-/*Class to apply the error message color.*/
 .error {
     color: #D32F2F;
 }
 
-/*Class to define some styles for the entire container of the save-book form.*/
 .formSaveBook {
     width: 100%;
     display: flex;
@@ -146,7 +127,6 @@ table tbody tr:hover td {
     gap: 10px;
 }
 
-/*Styling class for the containers that group the label and input.*/
 .labelInputUni {
     width: 75%;
     margin: 0.5rem;
@@ -156,14 +136,12 @@ table tbody tr:hover td {
     gap: 5px;
 }
 
-/*Styling for labels located within tags with the class "labelInputUni".*/
 .labelInputUni label {
     font-family: "EB Garamond", serif;
     font-size: 1.3rem;
     color: #F0F0F0;
 }
 
-/*Styling for inputs located within tags with the class "labelInputUni".*/
 .labelInputUni input {
     font-family: "EB Garamond", serif;
     font-size: 1.1rem;
@@ -174,7 +152,6 @@ table tbody tr:hover td {
     box-shadow: 5px 5px 10px #000000;
 }
 
-/*Styling for inputs located within tags with the class "labelInputUni" when they are focused.*/
 .labelInputUni input:focus, .labelInputUni select:focus {
     border-color: #4A607A;
     box-shadow: 5px 5px 10px #4A607A;
@@ -183,12 +160,10 @@ table tbody tr:hover td {
     outline: none;
 }
 
-/*Styling for inputs with the class "errorInput" located within tags with the class "labelInputUni".*/
 .labelInputUni input.errorInput {
     border: 2px solid #BE0000;
 }
 
-/*Styling for inputs with the class "errorInput" located within tags with the class "labelInputUni" when they are focused.*/
 .labelInputUni input.errorInput:focus {
     border-color: #BE0000 !important;
     box-shadow: 5px 5px 10px #7B0000;
@@ -251,14 +226,12 @@ table tbody tr:hover td {
     display: none;
 }
 
-/*Styling for spans with the class "errorMessageInput" located within tags with the class "labelInputUni".*/
 .labelInputUni span.errorMessageInput {
     transition: 0.2s;
     font-family: "EB Garamond", serif;
     color: #FF0000;
 }
 
-/*Styling for selects located within tags with the class "labelInputUni".*/
 .labelInputUni select {
     font-family: "EB Garamond", serif;
     font-size: 1.1rem;
@@ -270,17 +243,14 @@ table tbody tr:hover td {
     box-shadow: 5px 5px 10px #000000;
 }
 
-/*Styling for selects with the class "errorInput" located within tags with the class "labelInputUni".*/
 .labelInputUni select.errorInput {
     border: 2px solid #BE0000;
 }
 
-/*Styling for options with the class "optionSelectable" located within tags with the class "labelInputUni".*/
 .labelInputUni option.optionSelectable {
     color: #000000;
 }
 
-/*Styling class for a container that groups form submit and reset inputs.*/
 .submitEraseUni {
     width: 75%;
     margin: 0.5rem;
@@ -288,7 +258,6 @@ table tbody tr:hover td {
     justify-content: space-evenly;
 }
 
-/*Styling for inputs located within tags with the class "submitEraseUni".*/
 .submitEraseUni input {
     width: 75px;
     padding: 0.4rem;
@@ -301,13 +270,11 @@ table tbody tr:hover td {
     box-shadow: 5px 5px 10px #000000;
 }
 
-/*Styling for inputs located within tags with the class "submitEraseUni" when the mouse pointer hovers over them or when the user navigates to the input with tab key.*/
 .submitEraseUni input:hover, .submitEraseUni input:focus {
     transform: scale(1.02);
     transition: 0.2s;
 }
 
-/*Styling for form submission inputs located within tags with the class "submitEraseUni" when the mouse pointer hovers over them or when the user navigates to the input with tab key.*/
 .submitEraseUni input[type="submit"]:hover, .submitEraseUni input[type="submit"]:focus {
     background-color: #BAFFBA;
     border-color: #43CA00;
@@ -316,7 +283,6 @@ table tbody tr:hover td {
     outline: none;
 }
 
-/*Styling for form reset inputs located within tags with the class "submitEraseUni" when the mouse pointer hovers over them or when the user navigates to the input with tab key.*/
 .submitEraseUni input[type="reset"]:hover, .submitEraseUni input[type="reset"]:focus {
     background-color: #FFBABA;
     border-color: #D32F2F;
@@ -325,12 +291,10 @@ table tbody tr:hover td {
     outline: none;
 }
 
-/*Styling for the "body" tag when with the class "modalOpen". Prevent the work of scroll bar when the modal of duplicate book is activated.*/
 body.modalOpen {
     overflow: hidden;
 }
 
-/*Class which is responsible for add a blur effect in the background of the modal, position the modal in the center of screen and prevent from user interact with background until send the modal's form.*/
 .duplicateOverlay {
     position: fixed;
     inset: 0;
@@ -342,7 +306,6 @@ body.modalOpen {
     z-index: 1000;
 }
 
-/*Class responsible for styling the modal's container, which is in the tag "form".*/
 .duplicateConfirmation {
     height: min(650px, 90%);
     width: min(500px, 90%);
@@ -355,14 +318,12 @@ body.modalOpen {
     align-items: center;
 }
 
-/*Styling all the tags "h2"(header level 2) inside the modal's form.*/
 .duplicateConfirmation h2 {
     font-family: "EB Garamond", serif;
     font-size: 1.75rem;
     white-space: nowrap;
 }
 
-/*Class which is responsible to styling the container which contains the main texts of the modal's form.*/
 .textsPossibleDuplicate {
     height: 60%;
     display: flex;
@@ -371,13 +332,11 @@ body.modalOpen {
     align-items: flex-start;
 }
 
-/*Styling all the "p" and "div" tags in the tag with class "textsPossibleDuplicate".*/
 .textsPossibleDuplicate p, .textsPossibleDuplicate div {
     font-family: "EB Garamond", serif;
     font-size: 1.25rem;
 }
 
-/*Class style of the container "div" which contains the texts if title and author duplicates, pre-existing in the bookshelf.*/
 .titleAuthorDuplicate {
     display: flex;
     flex-direction: column;
@@ -386,14 +345,12 @@ body.modalOpen {
     align-self: center;
 }
 
-/*Class style for the container which contains the inputs of cancel and add anyway.*/
 .duplicateActions {
     width: 100%;
     display: flex;
     justify-content: space-around;
 }
 
-/*Styling for all inputs in the container "duplicateActions".*/
 .duplicateActions input {
     border: none;
     border-radius: 30px;
@@ -408,23 +365,19 @@ body.modalOpen {
     color: #FFFFFF;
 }
 
-/*Styling for the input with the class "inputCancel" in the container of class "duplicateActions".*/
 .duplicateActions input.inputCancel {
     background-color: #BE0000;
 }
 
-/*Styling for the input with the class "inputCancel" in the container of class "duplicateActions" when the mouse is hover them.*/
 .duplicateActions input.inputCancel:hover {
     transition: 0.2s;
     transform: scale(1.03);
 }
 
-/*Styling for the input with the class "inputAddAnyway" in the container of class "duplicateActions".*/
 .duplicateActions input.inputAddAnyway {
     background-color: #007B00;
 }
 
-/*Styling for the input with the class "inputAddAnyway" in the container of class "duplicateActions" when the mouse is hover them.*/
 .duplicateActions input.inputAddAnyway:hover {
     transition: 0.2s;
     transform: scale(1.03);
