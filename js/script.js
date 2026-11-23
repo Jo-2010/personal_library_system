@@ -9,6 +9,8 @@ let dragCounter = 0;
 const iconInputCoverSave = document.getElementById("iconBook");
 const spanMessageInputCoverSave = document.getElementById("messageInputFile");
 const inputCoverSave = document.getElementById("coverBook");
+const validFormatsCoverImages = ["image/jpeg", "image/png", "image/webp"];
+const maxSizeCoverImage = 5242880;
 const formSave = document.getElementById("formSaveBook");
 
 clearMessage(spanMessageErrorSuccess);
@@ -33,9 +35,12 @@ selectStatusSave.addEventListener("change", () => {
 });
 dropZoneInputFile.addEventListener("dragenter", (event) => {
     event.preventDefault();
+
     dragCounter++;
+
     if(dragCounter === 1) {
         dropZoneInputFile.classList.add("inputFileMidTermState");
+
         spanMessageInputCoverSave.textContent = "Drop the image here to add it.";
     }
 });
@@ -44,18 +49,40 @@ dropZoneInputFile.addEventListener("dragover", (event) => (
 ));
 dropZoneInputFile.addEventListener("dragleave", (event) => {
     event.preventDefault();
+
     dragCounter--;
+
     if(dragCounter === 0) {
         dropZoneInputFile.classList.remove("inputFileMidTermState");
+
         spanMessageInputCoverSave.textContent = "You can drag and drop the image here or click the arrow above to add it.";
     }
 });
 dropZoneInputFile.addEventListener("drop", (event) => {
     event.preventDefault();
+
     dragCounter = 0;
-    dropZoneInputFile.classList.remove("inputFileMidTermState");
-    dropZoneInputFile.classList.add("inputFileGoodState"); 
-    spanMessageInputCoverSave.textContent = "Image added successfully!!!";
+
+    const checkedResultCover = validateCover(event.dataTransfer.files[0]);
+
+    if(checkedResultCover === true) {
+        //Here, the complete logic to modify input container design and display the preview of the cover.
+        const dataTransfer = new DataTransfer();
+
+        dataTransfer.items.add(event.dataTransfer.files[0]);
+
+        inputCoverSave.files = dataTransfer.files;
+
+        dropZoneInputFile.classList.remove("inputFileNormalState", "inputFileMidTermState", "inputFileErrorState");
+        dropZoneInputFile.classList.add("inputFileGoodState");
+
+        spanMessageInputCoverSave.textContent = "Image added successfully!!!";
+    } else if(checkedResultCover === "Select a valid file!" || checkedResultCover === "Select a file smaller than 5 MB!") {
+        dropZoneInputFile.classList.remove("inputFileMidTermState");
+        dropZoneInputFile.classList.add("inputFileErrorState");
+
+        spanMessageInputCoverSave.textContent = checkedResultCover;
+    }
 });
 iconInputCoverSave.addEventListener("click", () => {
    inputCoverSave.click();
@@ -63,6 +90,22 @@ iconInputCoverSave.addEventListener("click", () => {
 iconInputCoverSave.addEventListener("keydown", (event) => {
     if(event.key === "Enter") {
         inputCoverSave.click();
+    }
+});
+inputCoverSave.addEventListener("change", () => {
+    const checkedResultCover = validateCover(inputCoverSave.files[0]);
+
+    if(checkedResultCover === true) {
+        //Here, the complete logic to modify input container design and display the preview of the cover.
+        dropZoneInputFile.classList.remove("inputFileNormalState", "inputFileMidTermState", "inputFileErrorState");
+        dropZoneInputFile.classList.add("inputFileGoodState");
+
+        spanMessageInputCoverSave.textContent = "Image added successfully!!!";
+    } else if(checkedResultCover === "Select a valid file!" || checkedResultCover === "Select a file smaller than 5 MB!") {
+        dropZoneInputFile.classList.remove("inputFileNormalState", "inputFileMidTermState", "inputFileGoodState");
+        dropZoneInputFile.classList.add("inputFileErrorState");
+
+        spanMessageInputCoverSave.textContent = checkedResultCover;
     }
 });
 formSave.addEventListener("submit", (event) => {
@@ -182,12 +225,25 @@ function validateStatus(selectToValidate) {
     }
 }
 
+function validateCover(fileObject) {
+    if(fileObject === undefined) {
+        return false;
+    } else if(!(validFormatsCoverImages.includes(fileObject.type))) {
+        return "Select a valid file!";
+    } else if(fileObject.size > maxSizeCoverImage) {
+        return "Select a file smaller than 5 MB!";
+    } else {
+        return true;
+    }
+}
+
 function validateFormSave(event) {
     const validatedTitle = validateTitle(inputTitleSave);
     const validatedAuthor = validateAuthor(inputAuthorSave);
     const validatedYear = validateYear(inputYearSave);
     const validatedPeriod = validatePeriod(selectPeriodSave);
     const validatedStatus = validateStatus(selectStatusSave);
+
     if(!(validatedTitle && validatedAuthor && validatedYear && validatedPeriod && validatedStatus)) {
         event.preventDefault();
     }
