@@ -39,6 +39,7 @@ dropZoneInputFile.addEventListener("dragenter", (event) => {
     dragCounter++;
 
     if(dragCounter === 1) {
+        dropZoneInputFile.classList.remove("inputFileGoodState", "inputFileNormalState", "inputFileErrorState");
         dropZoneInputFile.classList.add("inputFileMidTermState");
 
         spanMessageInputCoverSave.textContent = "Drop the image here to add it.";

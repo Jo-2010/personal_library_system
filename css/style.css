@@ -226,6 +226,21 @@ table tbody tr:hover td {
     display: none;
 }
 
+.divPreviewCoverBookImg {
+    position: relative;
+}
+
+.buttonRemovePreviewCoverBook {
+    height: 2rem;
+    font-size: 2rem;
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
 .labelInputUni span.errorMessageInput {
     transition: 0.2s;
     font-family: "EB Garamond", serif;

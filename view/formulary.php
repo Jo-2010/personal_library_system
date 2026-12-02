@@ -39,9 +39,14 @@
     <div class="labelInputUni">
         <label for="coverBook">Cover(optional):</label>
         <div id="dropZoneInputFile" class="dropZoneInputFile inputFileNormalState">
-            <i id="iconBook" class="fa-solid fa-arrow-up-from-bracket fa-2xl" tabindex="0"></i>
+            <div class="divPreviewCoverBookImg">
+                <button type="button" class="buttonRemovePreviewCoverBook" style="color: red;">X</button>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPvlqzlIpSFFIPeH0LlQWsoLehrGL1-8y_SweHwO8J9A&s=10" alt="Cover book preview" height="100px" width="100px">
+            </div>
+            <span id="messageInputFile">Preview of the book cover</span>
+            <!-- <i id="iconBook" class="fa-solid fa-arrow-up-from-bracket fa-2xl" tabindex="0"></i> -->
             <span id="messageInputFile">You can drag and drop the image here or click the arrow above to add it.</span>
-            <input type="file" name="cover" id="coverBook" accept="image/jpeg, image/png, image/webp">
+            <!-- <input type="file" name="cover" id="coverBook" accept="image/jpeg, image/png, image/webp"> -->
         </div>
     </div>
     <div class="submitEraseUni">
